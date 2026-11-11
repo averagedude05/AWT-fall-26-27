@@ -1,6 +1,7 @@
-import { IsEmail, IsIn, IsNotEmpty, IsNumber, IsOptional, IsPhoneNumber, IsString, Length, Matches, Max, Min } from "class-validator";
+import { IsEmail, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPhoneNumber, IsString, Length, Matches, Max, Min } from "class-validator";
 export class CreateUserDto{
 @IsString()
+@Length(3,undefined,{"message":"Enter full name"})
 @IsNotEmpty({"message":"Name cannot be empty"})
 name!:string;
 
@@ -9,11 +10,11 @@ name!:string;
 email!:string;
 
 @IsString()
-@Matches(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,{"message":"Password must match"})
+@Matches(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,{"message":"Weak Password"})
 @IsNotEmpty()
 password!:string
 
-@IsNumber()
+@IsInt()
 @Min(18)
 @Max(60)
 age!:number;
@@ -51,7 +52,7 @@ email!:string;
 password!:string
 
 @IsOptional()
-@IsNumber()
+@IsInt()
 @Min(18)
 @Max(60)
 age!:number;

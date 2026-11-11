@@ -25,9 +25,11 @@ async getAllUsers(){
 async createUser(dto:CreateUserDto){
     try{
         
-        const responce=this.userRepository.create(dto);
-      
-        return await this.userRepository.save(responce);
+        const user=this.userRepository.create(dto);
+        
+        await this.userRepository.save(user);
+        const {password, ...rest}=user;
+        return rest;
 
     }
     catch(error){
